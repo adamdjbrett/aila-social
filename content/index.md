@@ -1,5 +1,6 @@
 ---
 layout: layouts/start.njk
+date: git Last Modified
 title: American Indian Law Alliance
 description: The American Indian Law Alliance (AILA) is an Indigenous NGO that
   works with Indigenous nations, communities, and organizations in our struggle

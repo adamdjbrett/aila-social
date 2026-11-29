@@ -1,0 +1,26 @@
+---
+permalink: /feed/feed.xml
+layout: false
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href="pretty-atom-feed.xsl" type="text/xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ metadata.language }}">
+	<title>{{ metadata.title }}</title>
+	<subtitle>{{ metadata.description }}</subtitle>
+	<link href="{{ metadata.url }}/feed/feed.xml" rel="self" type="application/atom+xml"/>
+	<link href="{{ metadata.url }}/"/>
+	<updated>{{ collections.homeLinks[0].iso }}</updated>
+	<id>{{ metadata.url }}/</id>
+	<author>
+		<name>{{ metadata.author.name }}</name>
+	</author>
+{%- for l in collections.homeLinks %}
+	<entry>
+		<title>{{ l.name }}</title>
+		<link href="{{ l.url }}"/>
+		<id>{{ l.id }}</id>
+		<updated>{{ l.iso }}</updated>
+	</entry>
+{%- endfor %}
+</feed>

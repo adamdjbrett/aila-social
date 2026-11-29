@@ -1,0 +1,11 @@
+---
+permalink: /feed/twtxt.txt
+layout: false
+eleventyExcludeFromCollections: true
+---
+# nick = aila
+# url = {{ metadata.url }}/feed/twtxt.txt
+# description = {{ metadata.description | safe }}
+{% for l in collections.homeLinks -%}
+{{ l.iso }}	{{ l.name | safe }} {{ l.url | safe }}
+{% endfor -%}

@@ -1,0 +1,25 @@
+---
+permalink: /feed/feed.json
+layout: false
+eleventyExcludeFromCollections: true
+---
+{
+	"version": "https://jsonfeed.org/version/1.1",
+	"title": {{ metadata.title | dump | safe }},
+	"description": {{ metadata.description | dump | safe }},
+	"language": {{ metadata.language | dump | safe }},
+	"home_page_url": "{{ metadata.url }}/",
+	"feed_url": "{{ metadata.url }}/feed/feed.json",
+	"authors": [{ "name": {{ metadata.author.name | dump | safe }} }],
+	"items": [
+{%- for l in collections.homeLinks %}
+		{
+			"id": {{ l.id | dump | safe }},
+			"url": {{ l.url | dump | safe }},
+			"title": {{ l.name | dump | safe }},
+			"content_text": {{ l.name | dump | safe }},
+			"date_published": "{{ l.iso }}"
+		}{% if not loop.last %},{% endif %}
+{%- endfor %}
+	]
+}

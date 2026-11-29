@@ -1,5 +1,4 @@
 import { IdAttributePlugin, InputPathToUrlTransformPlugin, HtmlBasePlugin } from "@11ty/eleventy";
-import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import pluginSyntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import pluginNavigation from "@11ty/eleventy-navigation";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
@@ -51,29 +50,26 @@ export default async function(eleventyConfig) {
 	eleventyConfig.addPlugin(HtmlBasePlugin);
 	eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
 
-	eleventyConfig.addPlugin(feedPlugin, {
-		type: "atom", // or "rss", "json"
-		outputPath: "/feed/feed.xml",
-		stylesheet: "pretty-atom-feed.xsl",
-		templateData: {
-			eleventyNavigation: {
-				key: "Feed",
-				order: 4
-			}
-		},
-		collection: {
-			name: "posts",
-			limit: 10,
-		},
-		metadata: {
-			language: "en",
-			title: "AILA Social",
-			subtitle: "American Indian Law Alliance Social Links",
-			base: "https://aila.ngo/",
-			author: {
-				name: "Adam DJ Brett"
-			}
-		}
+	// Homepage link_list, in homepage order, for the feeds in content/feed/.
+	// Dates step back one second per item so feed readers keep that order.
+	eleventyConfig.addCollection("homeLinks", (collectionApi) => {
+		const home = collectionApi.getAll().find((p) => p.url === "/");
+		const slugify = eleventyConfig.getFilter("slugify");
+		const seen = new Set();
+		return (home?.data.link_list || []).map((l, i) => {
+			const name = String(l.name).replace(/\s+/g, " ").trim();
+			let slug = slugify(name);
+			if (seen.has(slug)) slug += `-${i + 1}`;
+			seen.add(slug);
+			const date = new Date(home.date.getTime() - i * 1000);
+			return {
+				name,
+				url: String(l.url).trim(),
+				id: `tag:aila.social,2026:${slug}`,
+				date,
+				iso: date.toISOString().replace(/\.\d{3}Z$/, "Z"),
+			};
+		});
 	});
 
 	// Image optimization: https://www.11ty.dev/docs/plugins/image/#eleventy-transform

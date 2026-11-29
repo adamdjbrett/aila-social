@@ -1,1 +1,1 @@
-For RSS feed, Atom Feed, and JSON feed templates, see the plugin in eleventy.config.js
+Feed templates (Atom, JSON Feed, twtxt) live here and read collections.homeLinks from eleventy.config.js
