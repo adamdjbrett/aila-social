@@ -9,6 +9,12 @@ image: /img/lakeback-header.png
 text: "American Indian Law Alliance: An NGO in consultative status with the
   United Nations Economic & Social Council (ECOSOC)"
 link_list:
+  - name: "Tuesday, December 15, for Traditional Ways of Wellness: Haudenosaunee Teachings for Winter Health and Well-being"
+    url: https://aila.li/winter
+  - name: Give Native
+    url: "https://givenative.org/organization/aila"
+  - name: "Donate to AILA"
+    url: https://aila.li/give
   - name: "Healing the Sacred Podcast"
     url: https://podcast.lakeback.org
   - name: "Reappraising Columbus: Syracuse must finish what it started (Guest Opinion by WISH CNY)"
