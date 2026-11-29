@@ -1,7 +1,7 @@
 <title>{{title or metadata.title}}</title>
 <!--- Meta Tags ANd SEO --> 
 <link href="https://proven.lol/aa5f62" rel="me">
-{% for u in metadata.organization.sameAs %}<link rel="me" href="{{ u }}">
+{% for u in aila.organization.sameAs %}<link rel="me" href="{{ u }}">
 {% endfor %}<meta content="{{title or metadata.title}}" property="og:title">
 <meta content="{{title or metadata.title}}" name="twitter:title">
 <meta content="{{title or metadata.title}}" name="title">
@@ -26,9 +26,23 @@
 <!-- Favicon and Canonical -->
 <link href="{{metadata.favicon}}" rel="icon" type="image/x-icon">
 <link rel="canonical" href="{{metadata.url}}{{page.url}}">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<link rel="schema.DCTERMS" href="http://purl.org/dc/terms/">
+<meta name="DC.title" content="{{title or metadata.title}}">
+<meta name="DC.creator" content="{{ aila.organization.name }}">
+<meta name="DC.publisher" content="{{ aila.organization.name }}">
+<meta name="DC.identifier" content="{{metadata.url}}{{page.url}}">
+<meta name="DC.language" content="{{metadata.language}}">
+<meta name="DC.type" content="Text">
+<meta name="DC.format" content="text/html">
+<meta property="zotero:itemType" content="webpage">
+<meta name="prism.publicationName" content="{{metadata.title}}">
+<meta name="citation_author" content="{{ aila.organization.name }}">
+<meta name="citation_public_url" content="{{metadata.url}}{{page.url}}">
+<meta name="citation_language" content="{{metadata.language}}">
 <link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="{{ metadata.title }}">
 <link rel="human-json" href="/humans.json">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"{{metadata.url}}/#website","name":{{metadata.title | dump | safe}},"description":{{metadata.description | dump | safe}},"url":"{{metadata.url}}/","inLanguage":"{{metadata.language}}","publisher":{"@id":"https://aila.ngo/#organization"}},{{metadata.organization | dump | safe}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"{{metadata.url}}/#website","name":{{metadata.title | dump | safe}},"description":{{metadata.description | dump | safe}},"url":"{{metadata.url}}/","inLanguage":"{{metadata.language}}","publisher":{"@id":"https://aila.ngo/#organization"}},{"@type":"{{ 'ProfilePage' if page.url == '/' else ('AboutPage' if page.url == '/about/' else 'WebPage') }}","@id":"{{metadata.url}}{{page.url}}#webpage","url":"{{metadata.url}}{{page.url}}","name":{{(title or metadata.title) | dump | safe}},"description":{{(description or metadata.description) | dump | safe}},"inLanguage":"{{metadata.language}}","isPartOf":{"@id":"{{metadata.url}}/#website"},"about":{"@id":"https://aila.ngo/#organization"}{% if page.url == '/' %},"mainEntity":{"@id":"https://aila.ngo/#organization"}{% endif %}},{{aila.organization | dump | safe}}{% for p in aila.people %},{{p | dump | safe}}{% endfor %},{{aila.podcast | dump | safe}}]}</script>
 <!--CSS and JS-->
 <link prefetch rel="stylesheet" href="/css/bs.css" rel="preload">
 <link rel="stylesheet" href="/css/main.css" rel="preload">
