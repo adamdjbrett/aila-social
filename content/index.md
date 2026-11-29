@@ -20,13 +20,13 @@ link_list:
   - name: "Reappraising Columbus: Syracuse must finish what it started (Guest Opinion by WISH CNY)"
     url: https://www.syracuse.com/opinion/2026/05/reappraising-columbus-syracuse-must-finish-what-it-started-guest-opinion-by-wish-cny.html
   - name: "2026 Global Indigenous Women's Caucus"
-    url: "https://aila.ngo/announcing-the-2026-global-indigenous-womens-caucus-giwc/"
+    url: "https://www.aila.ngo/announcing-the-2026-global-indigenous-womens-caucus-giwc/"
   - name: "2026 GIWC Notes Document - English"
     url: "https://docs.google.com/document/d/1lRwA7RvVytwS1rWrqwmX2m_ujSs4DPk_H74iaTpSL3U/edit?usp=sharing"  
   - name: "Documento de notas del GIWC 2026 - Español" 
     url: "https://docs.google.com/document/d/1-2G70bX6kKscsI5ikyyBcqH4fgPURJUtkkCtYlItv6s/edit?usp=sharing"
   - name: "2026 Global Indigenous People's Caucus"
-    url: "https://aila.ngo/announcing-the-2026-global-indigenous-peoples-caucus-gipc/"  
+    url: "https://www.aila.ngo/announcing-the-2026-global-indigenous-peoples-caucus-gipc/"  
   - name: "2026 GIPC Notes Document English"
     url: https://aila.li/gipc-en/
   - name: "Documento sobre las obligaciones de GIPC de 2026 (en español)"
@@ -42,9 +42,9 @@ link_list:
   - name: "NOTA PARA LOS PUEBLOS INDÍGENAS"
     url:  https://social.desa.un.org/sites/default/files/UNPFII2026/NOTE%20FOR%20INDIGENOUS%20PEOPLES_Spanish.pdf 
   - name: "2026 Indigenous Peoples Craft Fair"
-    url: "https://aila.ngo/announcing-the-2026-indigenous-craft-fair/"
+    url: "https://www.aila.ngo/announcing-the-2026-indigenous-craft-fair/"
   - name: "Memories For The Future: A 2026 UNPFII Side Event"
-    url: https://aila.ngo/memories-for-the-future-a-2026-unpfii-side-event/
+    url: https://www.aila.ngo/memories-for-the-future-a-2026-unpfii-side-event/
   - name: "Business Sign On Letter"
     url: https://lakeback.org/business/
   - name: "Coalition Sign on Letter"
@@ -67,5 +67,5 @@ link_list:
   - name: Join the newsletter
     url: https://lakeback.org/action/
   - name: American Indian Law Alliance
-    url: https://aila.ngo
+    url: https://www.aila.ngo
 ---
