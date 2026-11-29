@@ -1,6 +1,35 @@
 <script defer src="https://kit.fontawesome.com/862afa2d25.js" crossorigin="anonymous"></script>
 <!-- <link defer rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" crossorigin="anonymous" referrerpolicy="no-referrer" /> -->
 <script defer src="/js/bs.js"></script>
+<link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<style>
+/* Pagefind Component UI in the site's fixed navy palette. html:root beats Pagefind's :root defaults. */
+html:root {
+  --pf-text: #E4DCEE;
+  --pf-text-secondary: #BEC8D6;
+  --pf-text-muted: #BEC8D6;
+  --pf-background: #051937;
+  --pf-border: rgba(255, 255, 255, 0.3);
+  --pf-border-focus: #E4DCEE;
+  --pf-hover: rgba(255, 255, 255, 0.08);
+  --pf-skeleton: rgba(255, 255, 255, 0.1);
+  --pf-skeleton-shine: rgba(255, 255, 255, 0.18);
+  --pf-mark: #fff;
+}
+html :is(pagefind-modal, pagefind-modal-trigger, pagefind-input, pagefind-summary, pagefind-results) { color-scheme: dark; }
+</style>
+{# Site-wide search dialog; the navbar's <pagefind-modal-trigger> opens it. #}
+<pagefind-modal reset-on-close></pagefind-modal>
+<script type="module">
+  // Pagefind binds only the platform key (Command on Mac, Control elsewhere); accept both everywhere.
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'k') return;
+    if (e.target.closest?.('input, textarea, [contenteditable]')) return;
+    e.preventDefault();
+    document.querySelector('pagefind-modal')?.open();
+  });
+</script>
 <script>
   if (window.netlifyIdentity) {
     window.netlifyIdentity.on("init", (user) => {
