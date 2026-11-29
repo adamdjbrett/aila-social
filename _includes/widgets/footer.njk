@@ -2,8 +2,8 @@
 {% for s in config.footer %}<a href="{{s.link}}" title="{{s.title}}" rel="me" class="text-secondary ms-3 me-3 icon-link">
 <i class="{{s.icon}} fa-2x"></i></a>{% endfor %}
 {% set o = aila.organization %}<p class="h-card small text-secondary mt-3 mb-0">
-<a class="p-name u-url u-uid text-secondary" href="{{ o.url }}">{{ o.name }}</a><data class="u-url" value="{{ metadata.url }}/"></data><data class="u-logo" value="{{ o.logo.url }}"></data><data class="p-note" value="{{ o.description }}"></data> &middot;
-<span class="p-adr h-adr"><span class="p-street-address">{{ o.address.streetAddress }}</span>, <span class="p-locality">{{ o.address.addressLocality }}</span>, <span class="p-region">{{ o.address.addressRegion }}</span> <span class="p-postal-code">{{ o.address.postalCode }}</span>, <span class="p-country-name">{{ o.address.addressCountry }}</span></span> &middot;
+<a class="p-name u-url text-secondary" href="{{ o.url }}">{{ o.name }}</a><data class="u-url u-uid" value="{{ metadata.url }}/"></data><data class="u-logo" value="{{ o.logo.url }}"></data><data class="p-note" value="{{ o.description }}"></data> &middot;
+<span class="p-adr h-adr"><span class="p-street-address">{{ o.address.streetAddress }}</span>, <span class="p-locality">{{ o.address.addressLocality }}</span>, <span class="p-region">{{ o.address.addressRegion }}</span> <span class="p-postal-code">{{ o.address.postalCode }}</span>, <abbr class="p-country-name" title="United States">{{ o.address.addressCountry }}</abbr></span> &middot;
 <a class="u-email text-secondary" href="mailto:{{ o.email }}">{{ o.email }}</a>
 </p>
 </footer>
