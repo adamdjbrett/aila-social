@@ -9,6 +9,8 @@ image: /img/lakeback-header.png
 text: "American Indian Law Alliance: An NGO in consultative status with the
   United Nations Economic & Social Council (ECOSOC)"
 link_list:
+  - name: "Petition by December 14: Urge LAUSD to renew Anawakalmekak's charter and realize Indigenous Education for All"
+    url: https://aila.li/ie4all
   - name: "Tuesday, December 15, for Traditional Ways of Wellness: Haudenosaunee Teachings for Winter Health and Well-being"
     url: https://aila.li/winter
   - name: Give Native
