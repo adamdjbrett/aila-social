@@ -1,0 +1,107 @@
+---
+media:
+  input: public/img
+  output: "/img"
+content:
+- name: home
+  label: Home Page
+  type: file
+  path: content/index.md
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: text
+    label: Text
+    type: string
+  - name: link_list
+    label: Link List
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: Name
+      type: string
+    - name: url
+      label: URL
+      type: string
+- name: general
+  label: General Settings
+  type: file
+  path: _data/config.yaml
+  fields:
+  - name: navbar_title
+    label: Navbar Title
+    type: string
+  - name: image
+    label: Cover Image
+    type: image
+  - name: navbar
+    label: Navbar
+    type: object
+    list: true
+    fields:
+    - name: nav
+      label: Navigation Item
+      type: string
+    - name: link
+      label: Link
+      type: string
+  - name: footer
+    label: Footer
+    type: object
+    list: true
+    fields:
+    - name: icon
+      label: Icon
+      type: string
+    - name: link
+      label: Link
+      type: string
+    - name: title
+      label: Title
+      type: string
+  - name: copyrights
+    label: Copyrights
+    type: object
+    fields:
+    - name: text1
+      label: Text 1
+      type: string
+    - name: text2
+      label: Text 2
+      type: string
+    - name: text2_link
+      label: Text 2 Link
+      type: string
+    - name: text3
+      label: Text 3
+      type: string
+    - name: text4
+      label: Text 4
+      type: string
+    - name: text4_link
+      label: Text 4 Link
+      type: string
+- name: redirect
+  label: Redirect Settings
+  type: file
+  path: _data/redirect.yaml
+  fields:
+  - name: item
+    label: Redirect Items
+    type: object
+    list: true
+    fields:
+    - name: from
+      label: From
+      type: string
+    - name: to
+      label: To
+      type: string
