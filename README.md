@@ -1,5 +1,7 @@
 # Adam Lists Links
 
+[![Deploy to xmit](https://github.com/adamdjbrett/aila-social/actions/workflows/xmit-deploy.yml/badge.svg?branch=main)](https://github.com/adamdjbrett/aila-social/actions/workflows/xmit-deploy.yml)
+
 Developer : [Adam DJ Brett](https://adamdjbrett.com)
 
 For Link Lists
@@ -45,3 +47,4 @@ and insert image in to your post or frontmatter, example :
 
 `image: /images/myphoto.png`
 
+Thanks to [xmit.co](https://xmit.co) for hosting.
