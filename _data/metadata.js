@@ -1,6 +1,6 @@
 export default {
 	title: "American Indian Law Alliance - Social Media",
-	url: "https://www.aila.social",
+	url: "https://aila.social",
 	favicon: "/img/apple-touch-icon.png",
 	language: "en",
 	locale: "en_US",

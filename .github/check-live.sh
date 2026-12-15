@@ -3,7 +3,7 @@ set -euo pipefail
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-site=https://www.aila.social
+site=https://aila.social
 
 check_url() {
   local url=$1 expected=$2 actual status
@@ -24,7 +24,7 @@ check_url() {
 }
 
 verify() {
-  check_url 'https://aila.social/about/?check=deploy' "301 $site/about/?check=deploy" || return 1
+  check_url 'https://www.aila.social/about/' "301 $site/about/" || return 1
   check_url "$site/admin" '301 https://app.pagescms.org/github/adamdjbrett/aila-social/main' || return 1
   check_url "$site/admin/" '301 https://app.pagescms.org/github/adamdjbrett/aila-social/main' || return 1
   check_url "$site/" '200 ' || return 1
