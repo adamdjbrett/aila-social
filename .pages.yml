@@ -6,7 +6,7 @@ content:
 - name: home
   label: Home Page
   type: file
-  path: content/index.md
+  path: src/index.md
   fields:
   - name: title
     label: Title
@@ -34,7 +34,7 @@ content:
 - name: general
   label: General Settings
   type: file
-  path: _data/config.yaml
+  path: src/_data/config.yaml
   fields:
   - name: navbar_title
     label: Navbar Title
@@ -92,7 +92,7 @@ content:
 - name: redirect
   label: Redirect Settings
   type: file
-  path: _data/redirect.yaml
+  path: src/_data/redirect.yaml
   fields:
   - name: item
     label: Redirect Items

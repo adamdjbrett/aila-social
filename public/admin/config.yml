@@ -10,7 +10,7 @@ collections:
   - name: "pages"
     label: "Main Page"
     files:
-      - file: "content/index.md"
+      - file: "src/index.md"
         label: "Home Page"
         name: "home"
         fields:
@@ -29,7 +29,7 @@ collections:
     files:
       - name: "general"
         label: "General Settings"
-        file: "_data/config.yaml"
+        file: "src/_data/config.yaml"
         fields:
           - {label: "Navbar Title", name: "navbar_title", widget: "string"}
           - {label: "Cover Image", name: "image", widget: "image"}
@@ -64,7 +64,7 @@ collections:
     files:
       - name: "redirect"
         label: "Redirect Settings"
-        file: "_data/redirect.yaml"
+        file: "src/_data/redirect.yaml"
         fields:
           - label: "Redirect Items"
             name: "item"

@@ -19,18 +19,18 @@ export default async function(eleventyConfig) {
 	eleventyConfig
 		.addPassthroughCopy({
 			"./public/": "/",
-			"./content/images": "/images",
-			"./content/humans.txt": "/humans.txt"
+			"./src/images": "/images",
+			"./src/humans.txt": "/humans.txt"
 		})
-		.addPassthroughCopy("./content/feed/pretty-atom-feed.xsl");
+		.addPassthroughCopy("./src/feed/pretty-atom-feed.xsl");
 
     eleventyConfig.addDataExtension("yaml", (contents) => yaml.load(contents));
 
 	// Run Eleventy when these files change:
 	// https://www.11ty.dev/docs/watch-serve/#add-your-own-watch-targets
 
-	// Watch content images for the image pipeline.
-	eleventyConfig.addWatchTarget("content/**/*.{svg,webp,png,jpeg}");
+	// Watch src images for the image pipeline.
+	eleventyConfig.addWatchTarget("src/**/*.{svg,webp,png,jpeg}");
 
 	// Per-page bundles, see https://github.com/11ty/eleventy-plugin-bundle
 	// Adds the {% css %} paired shortcode
@@ -50,7 +50,7 @@ export default async function(eleventyConfig) {
 	eleventyConfig.addPlugin(HtmlBasePlugin);
 	eleventyConfig.addPlugin(InputPathToUrlTransformPlugin);
 
-	// Homepage link_list, in homepage order, for the feeds in content/feed/.
+	// Homepage link_list, in homepage order, for the feeds in src/feed/.
 	// Dates step back one second per item so feed readers keep that order.
 	eleventyConfig.addCollection("homeLinks", (collectionApi) => {
 		const home = collectionApi.getAll().find((p) => p.url === "/");
@@ -130,9 +130,9 @@ export const config = {
 
 	// These are all optional:
 	dir: {
-		input: "content",          // default: "."
-		includes: "../_includes",  // default: "_includes" (`input` relative)
-		data: "../_data",          // default: "_data" (`input` relative)
+		input: "src",          // default: "."
+		 // default: "_includes" (`input` relative)
+		 // default: "_data" (`input` relative)
 		output: "_site"
 	},
 
